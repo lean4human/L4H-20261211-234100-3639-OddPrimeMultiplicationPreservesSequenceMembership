@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-234100-3639-OddPrimeMultiplicationPreservesSequenceMembership",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $m$, let\n$$\nD(m)=\\{d\\in\\mathbb{Z}_{>0}: d\\mid m,\\ \\gcd(d,m/d)>1\\}\n$$\nbe its set of non-unitary divisors. Define the square sums\n$$\nS(m)=\\sum_{d\\in D(m)}d^2,\\qquad\nO(m)=\\sum_{\\substack{d\\in D(m)\\\\ d\\text{ odd}}}d^2.\n$$\nA positive integer $m$ is a term of A319927 exactly when $O(m)>0$ and $O(m)\\mid S(m)$.\n\nIanakiev conjectured that for every term $m$ of A319927 and every odd prime $q$, the product $qm$ is also a term of A319927.",
+          "title": "Ianakiev’s conjecture on closure of the sequence A319927 under multiplication by odd primes",
+          "value": "The conjecture asks whether a sequence defined by divisibility of two divisor sums is closed under multiplication by odd primes, including primes that already divide a term."
+        },
+        "zh": {
+          "statement": "对正整数 $m$，设\n$$\nD(m)=\\{d\\in\\mathbb{Z}_{>0}: d\\mid m,\\ \\gcd(d,m/d)>1\\}\n$$\n为 $m$ 的非酉因子集合。定义平方和\n$$\nS(m)=\\sum_{d\\in D(m)}d^2,\\qquad\nO(m)=\\sum_{\\substack{d\\in D(m)\\\\ d\\text{ 为奇数}}}d^2.\n$$\n正整数 $m$ 是 A319927 的一项，当且仅当 $O(m)>0$ 且 $O(m)\\mid S(m)$。\n\nIanakiev 猜想，对 A319927 的每一项 $m$ 和每个奇素数 $q$，乘积 $qm$ 也是 A319927 的一项。",
+          "title": "Ianakiev 关于数列 A319927 在乘以奇素数下闭合的猜想",
+          "value": "此猜想考察由两种因子平方和的整除关系定义的数列是否在乘以奇素数后闭合，也包括奇素数已经整除原数列项的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan N. Ianakiev"
+        ],
+        "locator": "Third comment in the Comments section of OEIS entry A319927, dated September 11, 2022.",
+        "path": "README.md",
+        "prior_credit": "Ivan N. Ianakiev posed the conjecture. Michel Marcus supplied the PARI membership test that records the nonzero condition.",
+        "revision": "647debf7906b89396c1e541c9f9176864d25294a",
+        "sha256": "84c3e53ad3587dbebb91add22fe0e5951a307ec9926fd3b2f7dfee7b86c75ec2"
+      },
+      "state": "preparing",
+      "target_digest": "8c2ae31fb3a0ffa9ad2f1da2bf297b45475c50c29f4ebd38970f08341ca15ffe"
+    }
+  }
 }
