@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A divisor with complementary gcd equal to one is excluded, and the separate positivity test rules out input zero.",
+      "clause": "nonunitary-divisors",
+      "conclusion": "The resulting finite set consists exactly of the nonunitary divisors used for both square sums.",
+      "definitions": "The divisors finset enumerates the positive divisors of a positive natural, and the filter compares the gcd with one.",
+      "dependencies": "The divisor finset and greatest common divisor are Mathlib and Lean operations with their ordinary natural number meanings.",
+      "hypotheses": "The membership check requires a positive input, so each enumerated divisor is positive and divides that input exactly.",
+      "nonvacuity": "The source lists nine as a term, and three is among the nonunitary divisors of nine.",
+      "quantifiers": "The positive divisor domain applies to every input of the membership predicate and is used again at the product.",
+      "scope_and_credit": "The OEIS entry defines nonunitary divisor square sums, and its Mathematica and PARI code give the complementary gcd test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty odd subset sums to zero and consequently fails the positive odd square sum part of membership.",
+      "clause": "square-sums",
+      "conclusion": "The two values correspond to the total square sum and the odd nonunitary divisor square sum, respectively.",
+      "definitions": "The total sum uses the full filtered finset, while the odd sum keeps exactly the divisors with remainder one modulo two.",
+      "dependencies": "The finset sums, natural number remainder and exponentiation are available from the Mathlib import.",
+      "hypotheses": "Each sum uses the previously defined nonunitary divisors, and both summands are squares of positive divisors.",
+      "nonvacuity": "At the listed term eighteen the odd subset contains three and the full nonunitary subset contains three and six.",
+      "quantifiers": "Both sums range over finite subsets of divisors of the same input, with a summand for each eligible divisor.",
+      "scope_and_credit": "The OEIS sequence name and the two PARI sum functions use squares. The example for the integer eighteen contains a typographical error in one exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive integer with zero odd square sum, including one, fails membership before a zero divisor could be used.",
+      "clause": "membership",
+      "conclusion": "The odd nonunitary square sum is the divisor and the total nonunitary square sum is the dividend.",
+      "definitions": "Membership combines positive input, positive odd square sum and divisibility of the total by the odd sum.",
+      "dependencies": "The guarded natural divisibility test corresponds to remainder zero with nonzero divisor in the PARI program.",
+      "hypotheses": "The odd square sum is a natural number, so strictly positive expresses the nonzero guard of the PARI program.",
+      "nonvacuity": "The first OEIS term is nine, for which the only nonunitary divisor is three and both square sums are nine.",
+      "quantifiers": "The same test characterizes a positive natural as a term wherever membership is used in the proposition.",
+      "scope_and_credit": "Ianakiev authored the sequence entry. Michel Marcus supplied the PARI test making its nonzero guard explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Input zero fails positivity in Lean. The first source index is one and contributes its value to the range.",
+      "clause": "offset-and-guard",
+      "conclusion": "Writing the antecedent as membership transports the source quantifier over indices to an equivalent quantifier over values.",
+      "definitions": "The predicate describes the set of sequence values using the positive odd square sum and ordinary natural divisibility.",
+      "dependencies": "The source offset and PARI membership code justify the range interpretation without requiring an indexing function in Lean.",
+      "hypotheses": "The positivity guard records the exact nonzero requirement of the published program for these nonnegative sums.",
+      "nonvacuity": "The source offset is one and the published data begin with nine, giving an explicit sequence value.",
+      "quantifiers": "The first valid index is one. Quantification over all members is quantification over the range of the indexed sequence.",
+      "scope_and_credit": "The OEIS offset fixes the indexing convention, and the PARI program with its guard is credited to Michel Marcus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime two fails oddness and one fails primality. The positive odd prime three is allowed even when it divides the term.",
+      "clause": "odd-prime-closure",
+      "conclusion": "The asserted consequence is membership of the product of the prime and the original term, in the original implication direction.",
+      "definitions": "Both occurrences of membership use the same positivity, odd square sum and divisibility test at their respective inputs.",
+      "dependencies": "Product and oddness use natural number arithmetic, and primality uses Mathlib. The source claim introduces no further hypotheses.",
+      "hypotheses": "The antecedents require a sequence term, primality and oddness. The prime may already divide the term.",
+      "nonvacuity": "The source supplies nine as a term, and three is odd and prime, so the antecedents have a concrete instance.",
+      "quantifiers": "Ianakiev quantifies universally over each sequence term and each odd prime. Lean quantifies over natural inputs with these conditions.",
+      "scope_and_credit": "The third OEIS comment credits Ivan N. Ianakiev on September eleven, two thousand twenty-two. The first comment concerns changing the exponent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e050e36d8d1d24d354d12313f2018a5ba21dc4728a61124f99c5276455ba21f",
+  "repository": "lean4human/L4H-20261211-234100-3639-OddPrimeMultiplicationPreservesSequenceMembership",
+  "reviewer_operation": "site-review-4JDqNgaYWGVuiHG3Fj7KwU2wqFjNjJR6er-9RIWIuLo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS sequence name supplies the square sum divisibility, the offset starts the indexing at one, and Michel Marcus’s program makes the required nonzero odd square sum explicit. The third comment gives both universal quantifiers and the product membership conclusion. The frozen manuscript states each part, and Lean reuses the same guarded predicate for the original term and for the product. The first comment on exponent variation concerns a separate proposition.",
+  "source_digest": "84c3e53ad3587dbebb91add22fe0e5951a307ec9926fd3b2f7dfee7b86c75ec2",
+  "target_id": "proposition"
+}

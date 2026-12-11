@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, let\n$$\nD(m)=\\{d\\in\\mathbb{Z}_{>0}: d\\mid m,\\ \\gcd(d,m/d)>1\\}\n$$\nbe its set of non-unitary divisors. Define the square sums",
+      "id": "nonunitary-divisors",
+      "lean_fragment": "    let nonunitaryDivisors := n.divisors.filter (fun d => 1 < Nat.gcd d (n / d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be its set of non-unitary divisors. Define the square sums\n$$\nS(m)=\\sum_{d\\in D(m)}d^2,\\qquad\nO(m)=\\sum_{\\substack{d\\in D(m)\\\\ d\\text{ odd}}}d^2.\n$$",
+      "id": "square-sums",
+      "lean_fragment": "    let oddSquareSum := (nonunitaryDivisors.filter (fun d => d % 2 = 1)).sum (fun d => d ^ 2)\n    let squareSum := nonunitaryDivisors.sum (fun d => d ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $m$ is a term of A319927 exactly when $O(m)>0$ and $O(m)\\mid S(m)$.",
+      "id": "membership",
+      "lean_fragment": "    0 < n ∧ 0 < oddSquareSum ∧ oddSquareSum ∣ squareSum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at index one. The positivity condition on the odd square sum implements the nonzero test in Michel Marcus’s PARI program.",
+      "id": "offset-and-guard",
+      "lean_fragment": "  let member : ℕ → Prop := fun n =>\n    let nonunitaryDivisors := n.divisors.filter (fun d => 1 < Nat.gcd d (n / d))\n    let oddSquareSum := (nonunitaryDivisors.filter (fun d => d % 2 = 1)).sum (fun d => d ^ 2)\n    let squareSum := nonunitaryDivisors.sum (fun d => d ^ 2)\n    0 < n ∧ 0 < oddSquareSum ∧ oddSquareSum ∣ squareSum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ianakiev conjectured that for every term $m$ of A319927 and every odd prime $q$, the product $qm$ is also a term of A319927.",
+      "id": "odd-prime-closure",
+      "lean_fragment": "  ∀ m q : ℕ, member m → Nat.Prime q → q % 2 = 1 → member (q * m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-647debf7906b89396c1e541c9f9176864d25294a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement writes out the two finite square sums and the positive odd sum condition, and asks for closure under multiplication by each odd prime.",
+      "credit": "Ivan N. Ianakiev proposed the conjecture in his September eleven, two thousand twenty-two comment on OEIS entry A319927. Michel Marcus’s PARI program explicitly checks that the odd square sum is nonzero.",
+      "motivation": "The conjecture asks whether multiplication by any odd prime preserves membership in a sequence defined by divisibility of two nonunitary divisor square sums.",
+      "statement": "For a positive integer $m$, let\n$$\nD(m)=\\{d\\in\\mathbb{Z}_{>0}: d\\mid m,\\ \\gcd(d,m/d)>1\\}\n$$\nbe its set of non-unitary divisors. Define the square sums\n$$\nS(m)=\\sum_{d\\in D(m)}d^2,\\qquad\nO(m)=\\sum_{\\substack{d\\in D(m)\\\\ d\\text{ odd}}}d^2.\n$$\nA positive integer $m$ is a term of A319927 exactly when $O(m)>0$ and $O(m)\\mid S(m)$.\n\nIanakiev conjectured that for every term $m$ of A319927 and every odd prime $q$, the product $qm$ is also a term of A319927.",
+      "title": "Ianakiev’s conjecture on closure of the sequence A319927 under multiplication by odd primes"
+    },
+    "zh": {
+      "contribution": "Lean 将非酉因子筛选、两种平方和及奇非酉因子平方和的正性写成成员条件，并对任意数列项和奇素数陈述闭合性。",
+      "credit": "Ivan N. Ianakiev 在二〇二二年九月十一日的 OEIS 条目 A319927 评论中提出猜想。Michel Marcus 编写的 PARI 程序明示奇非酉因子平方和必须非零。",
+      "motivation": "数列由奇非酉因子平方和整除全体非酉因子平方和来定义。猜想询问数列中的每一项乘以任意奇素数后是否仍属于该数列。",
+      "statement": "对正整数 $m$，设\n$$\nD(m)=\\{d\\in\\mathbb{Z}_{>0}: d\\mid m,\\ \\gcd(d,m/d)>1\\}\n$$\n为 $m$ 的非酉因子集合。定义平方和\n$$\nS(m)=\\sum_{d\\in D(m)}d^2,\\qquad\nO(m)=\\sum_{\\substack{d\\in D(m)\\\\ d\\text{ 为奇数}}}d^2.\n$$\n正整数 $m$ 是 A319927 的一项，当且仅当 $O(m)>0$ 且 $O(m)\\mid S(m)$。\n\nIanakiev 猜想，对 A319927 的每一项 $m$ 和每个奇素数 $q$，乘积 $qm$ 也是 A319927 的一项。",
+      "title": "Ianakiev 关于数列 A319927 在乘以奇素数下闭合的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-234100-3639-OddPrimeMultiplicationPreservesSequenceMembership",
+  "review_scope": {
+    "boundary_cases": "The member test excludes zero and a zero odd square sum. The prime two is excluded by oddness. Odd primes that divide a term are included.",
+    "correspondence": {
+      "conclusion": "The product of that term and that odd prime must pass the same guarded square sum divisibility test for membership.",
+      "correspondence": "The divisors finset, complementary greatest common divisor, parity filter, square sums and natural divisibility reproduce the sequence membership used in both sides of the implication.",
+      "definitions": "A nonunitary divisor has greatest common divisor greater than one with its complementary divisor. The two sums take squares over all such divisors and over the odd ones.",
+      "hypotheses": "The input must be a term of A319927, and the multiplier must be an odd prime. Primes dividing the given term are included.",
+      "reviewer": "site-review-4JDqNgaYWGVuiHG3Fj7KwU2wqFjNjJR6er-9RIWIuLo",
+      "scope": "This review covers the closure conjecture independently posed in the September 2022 OEIS comment. The first comment’s conjecture concerns divisibility at all nonnegative exponents for a fixed term.",
+      "source_statement": "Ivan N. Ianakiev’s third comment on OEIS entry A319927 asks whether multiplying any sequence term by any odd prime gives a sequence term."
+    },
+    "dependencies": "The OEIS sequence name, offset, third comment and published PARI code specify the proposition. The Lean statement imports Mathlib for arithmetic and finite sums.",
+    "domains": "Both Lean variables are natural numbers. The membership antecedent makes the first variable positive and primality makes the multiplier positive.",
+    "nonvacuity": "The fixed OEIS data begin with nine, whose odd square sum and total square sum are both nine. Three is an admissible odd prime.",
+    "preparer": "site-publication-647debf7906b89396c1e541c9f9176864d25294a",
+    "reviewer": "site-review-4JDqNgaYWGVuiHG3Fj7KwU2wqFjNjJR6er-9RIWIuLo",
+    "source_sha256": "84c3e53ad3587dbebb91add22fe0e5951a307ec9926fd3b2f7dfee7b86c75ec2",
+    "target_digest": "8c2ae31fb3a0ffa9ad2f1da2bf297b45475c50c29f4ebd38970f08341ca15ffe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan N. Ianakiev"
+    ],
+    "locator": "Third comment in the Comments section of OEIS entry A319927, dated September 11, 2022.",
+    "path": "README.md",
+    "prior_credit": "Ivan N. Ianakiev posed the conjecture. Michel Marcus supplied the PARI membership test that records the nonzero condition.",
+    "revision": "647debf7906b89396c1e541c9f9176864d25294a",
+    "sha256": "84c3e53ad3587dbebb91add22fe0e5951a307ec9926fd3b2f7dfee7b86c75ec2"
+  },
+  "source_digest": "84c3e53ad3587dbebb91add22fe0e5951a307ec9926fd3b2f7dfee7b86c75ec2",
+  "sources": {
+    "README.md": {
+      "sha256": "84c3e53ad3587dbebb91add22fe0e5951a307ec9926fd3b2f7dfee7b86c75ec2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let member : ℕ → Prop := fun n =>\n    let nonunitaryDivisors := n.divisors.filter (fun d => 1 < Nat.gcd d (n / d))\n    let oddSquareSum := (nonunitaryDivisors.filter (fun d => d % 2 = 1)).sum (fun d => d ^ 2)\n    let squareSum := nonunitaryDivisors.sum (fun d => d ^ 2)\n    0 < n ∧ 0 < oddSquareSum ∧ oddSquareSum ∣ squareSum\n  ∀ m q : ℕ, member m → Nat.Prime q → q % 2 = 1 → member (q * m)\n",
+    "state": "preparing",
+    "target_digest": "8c2ae31fb3a0ffa9ad2f1da2bf297b45475c50c29f4ebd38970f08341ca15ffe"
+  },
+  "target_id": "proposition"
+}
