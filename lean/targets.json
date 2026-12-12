@@ -24,6 +24,30 @@
           "value": "此猜想考察由两种因子平方和的整除关系定义的数列是否在乘以奇素数后闭合，也包括奇素数已经整除原数列项的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The member test excludes zero and a zero odd square sum. The prime two is excluded by oddness. Odd primes that divide a term are included.",
+        "correspondence": {
+          "conclusion": "The product of that term and that odd prime must pass the same guarded square sum divisibility test for membership.",
+          "correspondence": "The divisors finset, complementary greatest common divisor, parity filter, square sums and natural divisibility reproduce the sequence membership used in both sides of the implication.",
+          "definitions": "A nonunitary divisor has greatest common divisor greater than one with its complementary divisor. The two sums take squares over all such divisors and over the odd ones.",
+          "hypotheses": "The input must be a term of A319927, and the multiplier must be an odd prime. Primes dividing the given term are included.",
+          "reviewer": "site-review-4JDqNgaYWGVuiHG3Fj7KwU2wqFjNjJR6er-9RIWIuLo",
+          "scope": "This review covers the closure conjecture independently posed in the September 2022 OEIS comment. The first comment’s conjecture concerns divisibility at all nonnegative exponents for a fixed term.",
+          "source_statement": "Ivan N. Ianakiev’s third comment on OEIS entry A319927 asks whether multiplying any sequence term by any odd prime gives a sequence term."
+        },
+        "dependencies": "The OEIS sequence name, offset, third comment and published PARI code specify the proposition. The Lean statement imports Mathlib for arithmetic and finite sums.",
+        "domains": "Both Lean variables are natural numbers. The membership antecedent makes the first variable positive and primality makes the multiplier positive.",
+        "evidence": {
+          "audit_sha256": "71c23e3b6e5fe4d541a970c4504f29a006c48ef06e74a4d835550d40bd5b3051",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e050e36d8d1d24d354d12313f2018a5ba21dc4728a61124f99c5276455ba21f"
+        },
+        "nonvacuity": "The fixed OEIS data begin with nine, whose odd square sum and total square sum are both nine. Three is an admissible odd prime.",
+        "preparer": "site-publication-647debf7906b89396c1e541c9f9176864d25294a",
+        "reviewer": "site-review-4JDqNgaYWGVuiHG3Fj7KwU2wqFjNjJR6er-9RIWIuLo",
+        "source_sha256": "84c3e53ad3587dbebb91add22fe0e5951a307ec9926fd3b2f7dfee7b86c75ec2",
+        "target_digest": "8c2ae31fb3a0ffa9ad2f1da2bf297b45475c50c29f4ebd38970f08341ca15ffe"
+      },
       "source": {
         "authors": [
           "Ivan N. Ianakiev"
@@ -34,7 +58,7 @@
         "revision": "647debf7906b89396c1e541c9f9176864d25294a",
         "sha256": "84c3e53ad3587dbebb91add22fe0e5951a307ec9926fd3b2f7dfee7b86c75ec2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8c2ae31fb3a0ffa9ad2f1da2bf297b45475c50c29f4ebd38970f08341ca15ffe"
     }
   }
